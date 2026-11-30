@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinoy Coin Trader - PH Only</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- PH VERIFICATION SCREEN -->
+  <div id="verifyScreen" class="card">
+    <h1>🇵🇭 PINOY COIN TRADER</h1>
+    <p>Philippines Trading App</p>
+    <p class="small">Start Small.Grow Big.</p>
+    <label>Full Name</label>
+    <input id="fullName" placeholder="Ex: Juan Dela Cruz">
+    <label>Mobile Number (+63)</label>
+    <input id="phone" placeholder="09171234567">
+    <label>Location</label>
+    <select id="location">
+      <option value="Mandaue City, Cebu">Mandaue City, Cebu</option>
+      <option value="Cebu City">Cebu City</option>
+      <option value="Manila">Manila</option>
+      <option value="Davao">Davao</option>
+      <option value="Iloilo">Iloilo</option>
+      <option value="Tacloban">Tacloban</option>
+      <option value="Leyte">Leyte</option>
+      <option value="Biliran">Biliran</option>
+      
+      <option value="Outside Philippines">Outside Philippines ❌</option>
+    </select>
+    <button class="mainBtn" onclick="verifyPH()">VERIFY & ENTER 🇵🇭</button>
+    <p id="verifyMsg" class="msg"></p>
+    <p class="small">By entering, you agree you are in the Philippines.</p>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="mainApp" style="display:none">
+    <h1>🇵🇭 PINOY TRADER</h1>
+    <p class="center">Hello, <b id="userName">Pinoy</b> • <span id="userLoc">Cebu</span> • <span class="phBadge">PH VERIFIED ✅</span></p>
+
+    <div class="wallet">
+      <div><small>💰 BALANCE (PHP)</small><h2 id="balance">₱1,000.00</h2></div>
+      <div><small>📊 INVESTED</small><h2 id="invested">₱0.00</h2></div>
+      <div><small>📈 PROFIT</small><h2 id="profit">₱0.00</h2></div>
+    </div>
+
+    <!-- DEPOSIT / INVEST -->
+    <div class="card">
+      <h3>💸 INVEST MONEY / DEPOSIT</h3>
+      <p class="small">Mag-invest ka para lumaki pang-trade mo. Parang GCash Cash-In.</p>
+      <div class="flex">
+        <select id="depositMethod">
+          <option value="GCash">GCash</option>
+          <option value="Maya">Maya</option>
+          <option value="7-Eleven">7-Eleven</option>
+          <option value="BPI Bank">BPI Bank</option>
+          <option value="BDO Bank">BDO Bank</option>
+        </select>
+        <input type="number" id="depositAmount" placeholder="Amount ₱" value="500">
+      </div>
+      <button class="green" onclick="deposit()">+ DEPOSIT / INVEST ₱</button>
+      <button class="orange" onclick="withdraw()">- WITHDRAW TO GCash</button>
+      <p id="depositMsg" class="msg"></p>
+    </div>
+
+    <h3>📈 LIVE PH MARKET - Prices in Peso</h3>
+    <div id="market"></div>
+
+    <h3>💼 MY COINS</h3>
+    <div id="myCoins"></div>
+
+    <h3>🧾 HISTORY</h3>
+    <div id="history" class="history"><p class="small">Wala pang transaction.</p></div>
+    <button class="reset" onclick="location.reload()">Log Out / Reset</button>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
